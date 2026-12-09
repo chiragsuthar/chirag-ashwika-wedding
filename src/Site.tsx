@@ -167,20 +167,6 @@ function Invitation() {
   );
 }
 
-/* ---------------- photos ---------------- */
-function Moments() {
-  const { t } = useI18n();
-  return (
-    <section className="gutter py-16">
-      <Title kicker="♥" title={t("photosTitle")} />
-      <div className="mx-auto mt-4 grid max-w-4xl items-center gap-6 sm:grid-cols-[0.8fr_1.2fr]">
-        <Reveal><img src={asset("photos", "couple-portrait")} alt="Chirag and Aashvika" className="w-full rounded-[22px] object-cover shadow-[0_24px_50px_-30px_rgba(59,43,48,.5)]" /></Reveal>
-        <Reveal delay={0.15}><img src={asset("photos", "couple-selfie")} alt="Chirag and Aashvika" className="w-full rounded-[22px] object-cover shadow-[0_24px_50px_-30px_rgba(59,43,48,.5)]" /></Reveal>
-      </div>
-    </section>
-  );
-}
-
 /* ---------------- events ---------------- */
 function Events() {
   const { t, p, lang } = useI18n();
@@ -378,7 +364,6 @@ export function Site() {
       <main>
         <Hero />
         <Invitation />
-        <Moments />
         <Events />
         <Venue />
         <Family />
