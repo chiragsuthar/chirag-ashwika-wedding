@@ -8,6 +8,6 @@ const remote = execSync("git remote get-url origin").toString().trim();
 writeFileSync("dist/.nojekyll", "");
 run("git init -q -b gh-pages");
 run("git add -A");
-run('git commit -q -m "Deploy site"');
+run(`git commit -q --allow-empty -m "Deploy site"`);
 run(`git push -f ${remote} gh-pages`);
 console.log("Deployed to gh-pages");
