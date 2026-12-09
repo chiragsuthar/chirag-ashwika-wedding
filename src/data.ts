@@ -14,6 +14,8 @@ export const toDigits = (v: string | number, l: Lang) =>
 
 export const PHONE_DISPLAY = "92659 81003";
 export const PHONE_WA = "919265981003";
+export const HOME_MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Shikhar+Landmark%2C+Tragad%2C+Ahmedabad%2C+Gujarat+382470";
 export const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=Navrang+Party+Plot%2C+Supercity+Road%2C+Bhadaj%2C+Ahmedabad";
 // Hasta Melap: 24 Jan 2027, 18:30 IST

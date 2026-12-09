@@ -1,7 +1,8 @@
 import { motion } from "motion/react";
+import QRCode from "qrcode";
 import { useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import {
-  BLESSINGS, DAYS, EVENTS, FAMILY_A, FAMILY_B, KIDS, LANGS, MANTRAS, MAPS_URL, PHONE_DISPLAY, PHONE_WA, VERSE, WEDDING_UTC,
+  BLESSINGS, DAYS, EVENTS, FAMILY_A, FAMILY_B, HOME_MAPS_URL, KIDS, LANGS, MANTRAS, MAPS_URL, PHONE_DISPLAY, PHONE_WA, VERSE, WEDDING_UTC,
   evStart, fmtTime, gcalUrl, rsvpMessage,
 } from "./data";
 import { useI18n } from "./i18n";
@@ -103,8 +104,17 @@ function Hero() {
         </motion.h1>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1, duration: 1 }}>
           <Divider />
-          <p className="font-display text-xl text-ink sm:text-2xl">{t("heroDate")}</p>
-          <p className="mt-1 text-muted">{t("heroPlace")}</p>
+          <div className="mx-auto grid max-w-md grid-cols-2 divide-x divide-line">
+            {([[23, "sat", "day1Note"], [24, "sun", "day2Note"]] as const).map(([n, w, note]) => (
+              <div key={n} className="px-3">
+                <p className="text-sm text-muted">{t(w)}</p>
+                <p className="font-display text-[clamp(2.8rem,10vw,3.6rem)] leading-tight text-rose">{d(n)}</p>
+                <p className="text-sm text-ink">{t("month")}</p>
+                <p className="mt-1 text-xs text-gold">{t(note)}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-muted">{t("heroPlace")}</p>
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 1.2 }} className="relative mx-auto mt-12 w-[min(340px,80vw)]">
@@ -205,18 +215,42 @@ function Events() {
   );
 }
 
-/* ---------------- venue ---------------- */
+/* ---------------- addresses with QR codes ---------------- */
+function QR({ url, label }: { url: string; label: string }) {
+  const [svg, setSvg] = useState("");
+  useEffect(() => {
+    QRCode.toString(url, { type: "svg", margin: 1, errorCorrectionLevel: "M", color: { dark: "#3b2b30", light: "#ffffff" } }).then(setSvg).catch(() => setSvg(""));
+  }, [url]);
+  return (
+    <div role="img" aria-label={label}
+      className="mx-auto h-44 w-44 rounded-2xl border border-line bg-white p-2.5 shadow-[0_16px_40px_-28px_rgba(59,43,48,.6)] [&_svg]:h-full [&_svg]:w-full"
+      dangerouslySetInnerHTML={{ __html: svg }} />
+  );
+}
+
 function Venue() {
   const { t } = useI18n();
+  const places = [
+    { label: t("venueLabel"), name: t("venueName"), addr: t("venueAddr"), url: MAPS_URL, art: "garba", note: t("jaanLine") },
+    { label: t("homeLabel"), name: t("host1"), addr: t("hostAddr"), url: HOME_MAPS_URL, art: "namaste", note: "" },
+  ];
   return (
     <section id="venue" className="gutter py-20 text-center">
-      <Title kicker={t("venueKicker")} title={t("venueName")} />
-      <Reveal>
-        <Art name="garba" className="h-24 w-24 text-rose-soft" />
-        <p className="mt-4 text-lg">{t("venueAddr")}</p>
-        <a href={MAPS_URL} target="_blank" rel="noopener" className="btn btn-line mt-6">{t("openMaps")}</a>
-        <p className="mx-auto mt-6 max-w-md text-sm text-muted">{t("jaanLine")}</p>
-      </Reveal>
+      <Title kicker={t("addrKicker")} title={t("addrTitle")} />
+      <p className="-mt-2 mb-10 text-sm text-muted">{t("scanHint")}</p>
+      <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-2">
+        {places.map((pl, i) => (
+          <Reveal key={pl.url} delay={i * 0.12} className="flex flex-col items-center rounded-[28px] border border-line bg-white/80 px-6 py-10">
+            <Art name={pl.art} className="h-14 w-14 text-rose-soft" />
+            <p className="kicker mt-4">{pl.label}</p>
+            <p className="font-display mt-2 text-2xl font-medium text-rose">{pl.name}</p>
+            <p className="mt-2 max-w-xs text-sm text-muted">{pl.addr}</p>
+            <div className="mt-6"><QR url={pl.url} label={`QR: ${pl.name}`} /></div>
+            <a href={pl.url} target="_blank" rel="noopener" className="btn btn-line mt-6">{t("openMaps")}</a>
+            {pl.note && <p className="mt-5 max-w-xs text-xs text-muted">{pl.note}</p>}
+          </Reveal>
+        ))}
+      </div>
     </section>
   );
 }
