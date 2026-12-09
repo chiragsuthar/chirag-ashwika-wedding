@@ -12,7 +12,7 @@ const asset = (dir: string, n: string) => `${import.meta.env.BASE_URL}${dir}/${n
 
 /** Gold line art (from the card) recoloured with a CSS mask. */
 function Art({ name, className = "" }: { name: string; className?: string }) {
-  return <span aria-hidden className={`tint inline-block ${className}`} style={{ "--img": `url(${asset("art", name)})` } as CSSProperties} />;
+  return <span aria-hidden className={`tint inline-block ${className}`} style={{ "--img": `url("${new URL(asset("art", name), document.baseURI).href}")` } as CSSProperties} />;
 }
 
 function Divider() {
