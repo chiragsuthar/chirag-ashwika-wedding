@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useI18n } from "../i18n";
 import { Subtitles } from "./ui";
 
-const NAV = [["trailer", "navTrailer"], ["cast", "navCast"], ["shows", "navShows"], ["intermission", "navGames"], ["make-poster", "navPoster"], ["tickets", "navTickets"], ["credits", "navCredits"]] as const;
+const NAV = [["trailer", "navTrailer"], ["cast", "navCast"], ["shows", "navShows"], ["intermission", "navGames"], ["make-poster", "navPoster"], ["credits", "navCredits"]] as const;
 
 export function Topbar() {
   const { t } = useI18n();

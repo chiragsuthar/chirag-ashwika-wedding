@@ -163,7 +163,6 @@ export function Poster() {
         <Countdown />
         <div className="mt-9 flex flex-wrap justify-center gap-4">
           <a href="#trailer" className="btn btn-pink">▶ {t("watchTrailer")}</a>
-          <a href="#tickets" className="btn btn-yellow">🎟️ {t("bookSeats")}</a>
         </div>
         <p className="sr-only">{d("24·01·2027")}</p>
       </div>

@@ -11,7 +11,6 @@ import { Cast } from "./film/Cast";
 import { Shows, Theatre } from "./film/Shows";
 import { Intermission } from "./film/Intermission";
 import { PosterMaker } from "./film/PosterMaker";
-import { BoxOffice } from "./film/BoxOffice";
 import { Credits, Footer } from "./film/Credits";
 import { Floating } from "./film/Floating";
 
@@ -66,7 +65,6 @@ export default function App() {
         <Theatre />
         <Intermission />
         <PosterMaker />
-        <BoxOffice />
         <Credits />
       </main>
       <Footer />
