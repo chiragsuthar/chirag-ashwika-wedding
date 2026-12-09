@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import QRCode from "qrcode";
 import { useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import {
-  BLESSINGS, DAYS, EVENTS, FAMILY_A, FAMILY_B, HOME_MAPS_URL, KIDS, LANGS, MANTRAS, MAPS_URL, PHONE_DISPLAY, PHONE_WA, VERSE, WEDDING_UTC,
+  BLESSINGS, DAYS, EVENTS, HOME_MAPS_URL, LANGS, MANTRAS, MAPS_URL, PHONE_DISPLAY, PHONE_WA, WEDDING_UTC,
   evStart, fmtTime, gcalUrl, rsvpMessage,
 } from "./data";
 import { useI18n } from "./i18n";
@@ -241,27 +241,6 @@ function Venue() {
   );
 }
 
-/* ---------------- family ---------------- */
-function Family() {
-  const { t, p } = useI18n();
-  return (
-    <section className="bg-blush/60 py-20">
-      <div className="gutter mx-auto max-w-4xl text-center">
-        <Title kicker={t("familyKicker")} title={`${t("famA")} · ${t("famB")}`} />
-        <div className="grid gap-10 sm:grid-cols-2">
-          <Reveal><p className="font-display mb-4 text-xl text-rose">{t("famA")}</p>{FAMILY_A.map((r) => <p key={r[2]} className="text-muted">{p(r)}</p>)}</Reveal>
-          <Reveal delay={0.1}><p className="font-display mb-4 text-xl text-rose">{t("famB")}</p>{FAMILY_B.map((r) => <p key={r[2]} className="text-muted">{p(r)}</p>)}</Reveal>
-        </div>
-        <Reveal className="mt-14">
-          <p className="kicker">{t("kidsTitle")}</p>
-          <div className="font-display mt-4 text-lg leading-relaxed text-ink italic">{VERSE.map((v, i) => <p key={i}>{p(v)}</p>)}</div>
-          <p className="mt-3 text-sm text-gold">{KIDS.map((k) => p(k)).join(" · ")}</p>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
 /* ---------------- RSVP ---------------- */
 function Rsvp() {
   const { t, p, d, lang } = useI18n();
@@ -366,7 +345,6 @@ export function Site() {
         <Invitation />
         <Events />
         <Venue />
-        <Family />
         <Rsvp />
       </main>
       <Footer />
