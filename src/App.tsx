@@ -18,7 +18,7 @@ export default function App() {
 
   useEffect(() => {
     const days = Math.ceil((WEDDING_UTC - Date.now()) / 86400000);
-    document.title = days > 0 ? t("tabDays").replace("{n}", d(days)) : "Chirag ♥ Aashvika";
+    document.title = days > 0 ? t("tabDays").replace("{n}", d(days)) : "Chirag ♥ Ashwika";
   }, [lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return <Site />;

@@ -24,7 +24,7 @@ export const WEDDING_UTC = Date.UTC(2027, 0, 24, 13, 0);
 export const T = {
   mantra: ["॥ શ્રી ગણેશાય નમઃ ॥", "॥ श्री गणेशाय नमः ॥", "॥ Shri Ganeshaya Namah ॥"],
   groom: ["ચિરાગ", "चिराग", "Chirag"],
-  bride: ["આશ્વિકા", "आश्विका", "Aashvika"],
+  bride: ["આશ્વિકા", "आश्विका", "Ashwika"],
   chi: ["ચિ.", "चि.", ""],
   gateSub: ["આપને સહપરિવાર ભાવભર્યું આમંત્રણ", "आपको सपरिवार भावभरा आमंत्रण", "You and your family are warmly invited"],
   gateOpen: ["આમંત્રણ ખોલો", "निमंत्रण खोलें", "Open the invitation"],
@@ -165,7 +165,7 @@ export const T = {
   mandap3: ["એક સુંદર સફર", "एक सुंदर सफ़र", "One beautiful journey"],
   mandapHint: ["સ્ક્રોલ કરતા રહો, મંડપ સજી રહ્યો છે", "स्क्रॉल करते रहें, मंडप सज रहा है", "Keep scrolling, the mandap is being decorated"],
   kundliTitle: ["કુંડળી મેચ-ઓ-મીટર", "कुंडली मैच-ओ-मीटर", "Kundli Match-o-Meter"],
-  kundliDesc: ["ચિરાગ અને આશ્વિકાના ગુણ મેળવો. પંડિતજીનું કૉમ્પ્યુટર તૈયાર છે.", "चिराग और आश्विका के गुण मिलाइए। पंडितजी का कंप्यूटर तैयार है।", "Match Chirag and Aashvika's gunas. Panditji's computer is ready."],
+  kundliDesc: ["ચિરાગ અને આશ્વિકાના ગુણ મેળવો. પંડિતજીનું કૉમ્પ્યુટર તૈયાર છે.", "चिराग और आश्विका के गुण मिलाइए। पंडितजी का कंप्यूटर तैयार है।", "Match Chirag and Ashwika's gunas. Panditji's computer is ready."],
   kundliBtn: ["ગુણ મેળવો", "गुण मिलाओ", "Match the gunas"],
   kundliResult: ["૩૬ માંથી ૩૬ ગુણ! પરફેક્ટ જોડી. (અમે બે વાર ચેક કર્યું.)", "३६ में से ३६ गुण! परफ़ेक्ट जोड़ी। (हमने दो बार जाँचा।)", "36 out of 36 gunas! A perfect match. (We checked twice.)"],
   gunas: ["ગુણ", "गुण", "gunas"],
@@ -187,7 +187,7 @@ export const T = {
   cap1: ["અમદાવાદ · રાત્રે ૧૦:૦૭", "अहमदाबाद · रात १०:०७", "Ahmedabad · 10:07 PM"],
   cap2: ["હંમેશાં સાથે", "हमेशा साथ", "Always together"],
   sendLove: ["પ્રેમ મોકલો", "प्यार भेजिए", "Send some love"],
-  tabDays: ["{n} દિવસ બાકી · ચિરાગ ♥ આશ્વિકા", "{n} दिन बाकी · चिराग ♥ आश्विका", "{n} days to go · Chirag ♥ Aashvika"],
+  tabDays: ["{n} દિવસ બાકી · ચિરાગ ♥ આશ્વિકા", "{n} दिन बाकी · चिराग ♥ आश्विका", "{n} days to go · Chirag ♥ Ashwika"],
   tabAway: ["પાછા આવો! ઢોલ રાહ જુએ છે 🥁", "वापस आइए! ढोल इंतज़ार कर रहा है 🥁", "Come back! The dhol is waiting 🥁"],
   musicOn: ["સંગીત બંધ કરો", "संगीत बंद करें", "Turn music off"],
   musicOff: ["સંગીત ચાલુ કરો", "संगीत चालू करें", "Turn music on"],
@@ -258,12 +258,12 @@ export const T = {
   wishBtn: ["ફાનસ ઉડાડો 🏮", "कंदील उड़ाइए 🏮", "Release a lantern 🏮"],
   wishNote: ["ફાનસ ફક્ત તમારી સ્ક્રીન પર ઉડે છે.", "कंदील सिर्फ़ आपकी स्क्रीन पर उड़ती है।", "The lantern flies on your screen only."],
   wishSend: ["આ શુભેચ્છા WhatsApp પર મોકલો", "यह शुभकामना WhatsApp पर भेजिए", "Send this wish on WhatsApp"],
-  wishPrefix: ["ચિરાગ અને આશ્વિકા માટે શુભેચ્છા:", "चिराग और आश्विका के लिए शुभकामना:", "A wish for Chirag & Aashvika:"],
+  wishPrefix: ["ચિરાગ અને આશ્વિકા માટે શુભેચ્છા:", "चिराग और आश्विका के लिए शुभकामना:", "A wish for Chirag & Ashwika:"],
   diyaTitle: ["દીવા પ્રગટાવો", "दीये जलाइए", "Light the diyas"],
   diyaHint: ["દરેક દીવા પર ટૅપ કરો. બધા પ્રગટશે તો આતશબાજી!", "हर दीये पर टैप कीजिए। सारे जलेंगे तो आतिशबाज़ी!", "Tap each diya. Light them all for fireworks!"],
   diyaDone: ["રોશની જ રોશની! નવદંપતીને અઢળક આશીર્વાદ!", "रोशनी ही रोशनी! नवदंपति को ढेरों आशीर्वाद!", "Lights everywhere! Endless blessings to the couple!"],
   diyaReset: ["ફરી પ્રગટાવો", "फिर से जलाइए", "Light them again"],
-  madeWith: ["પ્રેમથી બનાવેલ · ચિરાગ ♥ આશ્વિકા", "प्रेम से बनाया · चिराग ♥ आश्विका", "Made with love · Chirag ♥ Aashvika"],
+  madeWith: ["પ્રેમથી બનાવેલ · ચિરાગ ♥ આશ્વિકા", "प्रेम से बनाया · चिराग ♥ आश्विका", "Made with love · Chirag ♥ Ashwika"],
 } as const satisfies Record<string, Tri>;
 export type TKey = keyof typeof T;
 
@@ -337,7 +337,7 @@ export const QUIZ_RESULT: Tri[] = [
   ["વાહ! તમે તો પંડિતજી કરતાં પણ વધુ જાણો છો!", "वाह! आप तो पंडितजी से भी ज़्यादा जानते हैं!", "Wow! You know more than the panditji!"],
 ];
 
-export const HASHTAGS = ["#ChiragWedsAashvika", "#ChirAash2027", "#ShubhChirAash", "#ChirAashKiShaadi", "#SutharShaadi2027", "#DholBajaChirAash", "#AashChiForever", "#BaraatToBhadaj", "#ChirAashGarbaNight", "#MadeForChirAash"];
+export const HASHTAGS = ["#ChiragWedsAshwika", "#ChirAash2027", "#ShubhChirAash", "#ChirAashKiShaadi", "#SutharShaadi2027", "#DholBajaChirAash", "#AashChiForever", "#BaraatToBhadaj", "#ChirAashGarbaNight", "#MadeForChirAash"];
 export const BADGES: Tri[] = [
   ["ટીમ દુલ્હન", "टीम दुल्हन", "Team Bride"],
   ["ટીમ વરરાજા", "टीम दूल्हा", "Team Groom"],
@@ -517,12 +517,12 @@ export function rsvpMessage(l: Lang, name: string, n: number, d1: boolean, d2: b
     return {
       gu: `નમસ્તે! હું ${who}.\nક્ષમા કરશો, અમે લગ્નમાં હાજર રહી શકીશું નહીં, પણ ચિરાગ અને આશ્વિકાને હૃદયપૂર્વક આશીર્વાદ.`,
       hi: `नमस्ते! मैं ${who}.\nक्षमा करें, हम विवाह में उपस्थित नहीं रह पाएँगे, पर चिराग और आश्विका को हार्दिक आशीर्वाद।`,
-      en: `Namaste! This is ${who}.\nSorry, we won't be able to attend, but our heartfelt blessings to Chirag & Aashvika.`,
+      en: `Namaste! This is ${who}.\nSorry, we won't be able to attend, but our heartfelt blessings to Chirag & Ashwika.`,
     }[l] + tail;
   }
   return {
     gu: `નમસ્તે! હું ${who}.\nચિરાગ અને આશ્વિકાના લગ્નમાં અમે ${toDigits(n, l)} સભ્યો ${dayText} હાજર રહીશું.`,
     hi: `नमस्ते! मैं ${who}.\nचिराग और आश्विका के विवाह में हम ${toDigits(n, l)} सदस्य ${dayText} उपस्थित रहेंगे।`,
-    en: `Namaste! This is ${who}.\n${n} of us will attend Chirag & Aashvika's wedding ${dayText}.`,
+    en: `Namaste! This is ${who}.\n${n} of us will attend Chirag & Ashwika's wedding ${dayText}.`,
   }[l].replace(/  +/g, " ") + tail;
 }

@@ -119,7 +119,7 @@ function Hero() {
 
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 1.2 }} className="relative mx-auto mt-12 w-[min(340px,80vw)]">
           <div aria-hidden className="absolute -inset-3 rounded-t-full rounded-b-[28px] border border-gold/60" />
-          <img src={asset("photos", "couple-portrait")} alt="Chirag and Aashvika" className="relative aspect-[3/4] w-full rounded-t-full rounded-b-[22px] object-cover object-[50%_20%] shadow-[0_30px_60px_-30px_rgba(59,43,48,.5)]" />
+          <img src={asset("photos", "couple-portrait")} alt="Chirag and Ashwika" className="relative aspect-[3/4] w-full rounded-t-full rounded-b-[22px] object-cover object-[50%_20%] shadow-[0_30px_60px_-30px_rgba(59,43,48,.5)]" />
         </motion.div>
 
         <Reveal className="mt-14">
@@ -337,7 +337,7 @@ function Footer() {
       <p className="font-display text-xl">{t("host3")}</p>
       <p className="mx-auto mt-3 max-w-md text-sm text-muted">{t("hostAddr")}</p>
       <p className="mt-3">{t("mobile")} <a href={`tel:+91${PHONE_DISPLAY.replace(/\s/g, "")}`} className="text-rose no-underline">{d(PHONE_DISPLAY)}</a></p>
-      <p className="font-script mt-10 text-3xl text-rose">Chirag &amp; Aashvika</p>
+      <p className="font-script mt-10 text-3xl text-rose">Chirag &amp; Ashwika</p>
     </footer>
   );
 }

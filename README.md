@@ -1,6 +1,6 @@
-# Chirag ♥ Aashvika — Shubh Vivah
+# Chirag ♥ Ashwika — Shubh Vivah
 
-Wedding website for Chirag & Aashvika · Sunday, 24 January 2027 · Navrang Party Plot, Bhadaj, Ahmedabad.
+Wedding website for Chirag & Ashwika · Sunday, 24 January 2027 · Navrang Party Plot, Bhadaj, Ahmedabad.
 
 - Three languages: ગુજરાતી · हिंदी · English (switch any time)
 - Door-opening cover, petal showers, live countdown
