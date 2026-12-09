@@ -10,7 +10,7 @@ Wedding website for Chirag & Ashwika · Sunday, 24 January 2027 · Navrang Party
 - WhatsApp RSVP (and a "can't come" button that runs away)
 
 Built with React 19, Vite, Tailwind CSS 4, Motion, Lenis and canvas-confetti.
-Live at https://chiragsuthar.github.io/chirag-aashvika-wedding/ (GitHub Pages, `gh-pages` branch).
+Live at https://chiragsuthar.github.io/chirag-ashwika-wedding/ (GitHub Pages, `gh-pages` branch).
 
 ```bash
 npm install
