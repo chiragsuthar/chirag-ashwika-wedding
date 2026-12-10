@@ -1,12 +1,13 @@
-import { motion } from "motion/react";
+import { AnimatePresence, motion, useMotionValue, useScroll, useSpring } from "motion/react";
 import QRCode from "qrcode";
-import { useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type PointerEvent as RPointerEvent, type ReactNode } from "react";
 import {
   BLESSINGS, DAYS, EVENTS, HOME_MAPS_URL, LANGS, MANTRAS, MAPS_URL, PHONE_DISPLAY, PHONE_WA, WEDDING_UTC,
   evStart, fmtTime, gcalUrl, rsvpMessage,
 } from "./data";
 import { useI18n } from "./i18n";
 import { musicSnapshot, startMusic, stopMusic, subscribeMusic } from "./music";
+import { burst, chime, hearts, shower, vibrate } from "./fx";
 
 const asset = (dir: string, n: string) => `${import.meta.env.BASE_URL}${dir}/${n}.webp`;
 
@@ -77,8 +78,23 @@ function Rangoli({ className = "" }: { className?: string }) {
 }
 
 /* ---------------- header ---------------- */
-function Header() {
+function LangSwitch() {
   const { lang, setLang } = useI18n();
+  return (
+    <div role="group" aria-label="Language" className="flex rounded-full border border-line bg-white/70 p-1 text-sm">
+      {LANGS.map((l) => (
+        <button key={l.code} type="button" lang={l.code} aria-pressed={lang === l.code} onClick={() => setLang(l.code)}
+          className={`cursor-pointer rounded-full px-3 py-1 transition ${lang === l.code ? "bg-rose text-white" : "text-muted hover:text-ink"}`}>
+          {l.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Header() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   const [solid, setSolid] = useState(false);
   useEffect(() => {
     const f = () => setSolid(scrollY > 40);
@@ -89,16 +105,51 @@ function Header() {
     <header className={`fixed inset-x-0 top-0 z-40 pt-[env(safe-area-inset-top)] transition-all duration-500 ${solid ? "bg-ivory/90 shadow-[0_1px_0_var(--color-line)] backdrop-blur" : ""}`}>
       <div className="gutter mx-auto flex max-w-5xl items-center justify-between py-3">
         <a href="#top" className="font-script text-3xl text-rose no-underline">C &amp; A</a>
-        <div role="group" aria-label="Language" className="flex rounded-full border border-line bg-white/70 p-1 text-sm">
-          {LANGS.map((l) => (
-            <button key={l.code} type="button" lang={l.code} aria-pressed={lang === l.code} onClick={() => setLang(l.code)}
-              className={`cursor-pointer rounded-full px-3 py-1 transition ${lang === l.code ? "bg-rose text-white" : "text-muted hover:text-ink"}`}>
-              {l.label}
-            </button>
-          ))}
-        </div>
+        <LangSwitch />
       </div>
+      <motion.div aria-hidden className="h-[2px] origin-left bg-gradient-to-r from-gold via-rose to-gold" style={{ scaleX }} />
     </header>
+  );
+}
+
+/* ---------------- opening card ---------------- */
+function Cover({ onOpen }: { onOpen: () => void }) {
+  const { t, d } = useI18n();
+  const [opening, setOpening] = useState(false);
+  const open = () => {
+    if (opening) return;
+    setOpening(true); shower(2600);
+    try { chime(); } catch { /* audio blocked */ }
+    setTimeout(onOpen, 1300);
+  };
+  return (
+    <div className="fixed inset-0 z-50 overflow-hidden" role="dialog" aria-label={t("gateOpen")}>
+      {(["l", "r"] as const).map((side) => (
+        <motion.div key={side} className={`absolute top-0 bottom-0 w-1/2 bg-ivory ${side === "l" ? "left-0 border-r" : "right-0 border-l"} border-gold/40`}
+          animate={opening ? { x: side === "l" ? "-100%" : "100%" } : { x: 0 }} transition={{ duration: 1.2, ease: [0.7, 0, 0.3, 1] }}>
+          <div className="bandhani absolute inset-0" />
+        </motion.div>
+      ))}
+      <AnimatePresence>
+        {!opening && (
+          <motion.div exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.4 }} className="gutter absolute inset-0 grid place-items-center text-center">
+            <div>
+              <Art name="ganesh" className="h-16 w-16 text-gold" />
+              <p lang="gu" className="mt-4 text-2xl text-rose" style={{ fontFamily: '"Noto Serif Gujarati", serif' }}>ભલે પધાર્યા</p>
+              <p className="font-display mt-3 text-[clamp(2rem,8vw,3rem)] font-medium text-rose">{t("groom")} <span className="text-gold">&amp;</span> {t("bride")}</p>
+              <p className="mt-1 text-muted">{d("23 – 24")} · {t("month")}</p>
+              <p className="mt-1 text-sm text-muted">{t("gateSub")}</p>
+              <div className="mt-6 flex justify-center"><LangSwitch /></div>
+              <motion.button type="button" onClick={open} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+                animate={{ boxShadow: ["0 0 0 0 rgba(168,69,95,.35)", "0 0 0 16px rgba(168,69,95,0)"] }} transition={{ duration: 1.8, repeat: Infinity }}
+                className="font-display mx-auto mt-8 grid h-32 w-32 cursor-pointer place-items-center rounded-full border-2 border-gold bg-rose p-4 text-lg leading-tight text-white">
+                {t("gateOpen")}
+              </motion.button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
 
@@ -114,6 +165,36 @@ function useCountdown() {
   return { done: WEDDING_UTC <= now, D, H, M: Math.floor(s / 60), S: s % 60 };
 }
 
+function Flip({ v }: { v: string }) {
+  return (
+    <span className="relative inline-flex h-[1.1em] overflow-hidden">
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span key={v} initial={{ y: "100%", opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: "-100%", opacity: 0 }} transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}>{v}</motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
+/** Arched photo that tilts with the mouse; double-tap sends hearts. */
+function TiltPhoto() {
+  const rx = useMotionValue(0), ry = useMotionValue(0);
+  const sx = useSpring(rx, { stiffness: 120, damping: 14 }), sy = useSpring(ry, { stiffness: 120, damping: 14 });
+  const last = useRef(0);
+  const move = (e: RPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    ry.set(((e.clientX - r.left) / r.width - 0.5) * 12); rx.set(-((e.clientY - r.top) / r.height - 0.5) * 10);
+  };
+  const tap = (e: MouseEvent) => { const now = Date.now(); if (now - last.current < 330) { hearts(e.clientX, e.clientY); vibrate(15); } last.current = now; };
+  return (
+    <motion.div onPointerMove={move} onPointerLeave={() => { rx.set(0); ry.set(0); }} onClick={tap}
+      style={{ rotateX: sx, rotateY: sy, transformPerspective: 900 }} className="relative cursor-pointer">
+      <div aria-hidden className="absolute -inset-3 rounded-t-full rounded-b-[28px] border border-gold/60" />
+      <img src={asset("photos", "couple-portrait")} alt="Chirag and Ashwika" draggable={false} className="relative aspect-[3/4] w-full rounded-t-full rounded-b-[22px] object-cover object-[50%_20%] shadow-[0_30px_60px_-30px_rgba(59,43,48,.5)] select-none" />
+    </motion.div>
+  );
+}
+
 function Hero() {
   const { t, d, lang } = useI18n();
   const c = useCountdown();
@@ -121,7 +202,8 @@ function Hero() {
   const nameCls = lang === "en" ? "font-script text-[clamp(3.6rem,13vw,6.5rem)] leading-[1.05]" : "font-display text-[clamp(2.8rem,10vw,5rem)] leading-[1.25] font-medium";
   return (
     <section id="top" className="relative overflow-hidden pt-28 pb-20">
-      <div className="absolute inset-x-0 top-[calc(56px+env(safe-area-inset-top))]"><Toran /></div>
+      <button type="button" aria-label="Toran" onClick={() => { shower(1500); try { chime(); } catch { /* audio blocked */ } }}
+        className="absolute inset-x-0 top-[calc(56px+env(safe-area-inset-top))] z-[2] h-20 cursor-pointer sm:h-28"><Toran /></button>
       <div aria-hidden className="pointer-events-none absolute inset-0">
         {PETALS.map((p, i) => <span key={i} className="petal" style={{ left: p.left, animationDelay: p.delay, animationDuration: p.dur, scale: String(p.scale) }} />)}
         <div className="absolute inset-x-0 top-0 h-[70%] bg-[radial-gradient(60%_60%_at_50%_0%,var(--color-blush),transparent)]" />
@@ -137,10 +219,11 @@ function Hero() {
           <p className="kicker mt-4">{t("shubh")}</p>
         </motion.div>
         <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 1.2 }} className="mt-4 text-rose">
-          <span className={`block ${nameCls}`}>{t("groom")}</span>
+          <motion.button type="button" onClick={(e) => burst(e.clientX, e.clientY, 60)} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className={`block w-full cursor-pointer ${nameCls}`}>{t("groom")}</motion.button>
           <span className="font-display my-1 block text-2xl text-gold italic">&amp;</span>
-          <span className={`block ${nameCls}`}>{t("bride")}</span>
+          <motion.button type="button" onClick={(e) => burst(e.clientX, e.clientY, 60)} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className={`block w-full cursor-pointer ${nameCls}`}>{t("bride")}</motion.button>
         </motion.h1>
+        <p className="mt-2 text-xs text-muted">✿ {t("tapNames")} ✿</p>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1, duration: 1 }}>
           <Divider />
           <div className="mx-auto grid max-w-md grid-cols-2 divide-x divide-line">
@@ -157,8 +240,7 @@ function Hero() {
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 1.2 }} className="relative mx-auto mt-12 w-[min(340px,80vw)]">
-          <div aria-hidden className="absolute -inset-3 rounded-t-full rounded-b-[28px] border border-gold/60" />
-          <img src={asset("photos", "couple-portrait")} alt="Chirag and Ashwika" className="relative aspect-[3/4] w-full rounded-t-full rounded-b-[22px] object-cover object-[50%_20%] shadow-[0_30px_60px_-30px_rgba(59,43,48,.5)]" />
+          <TiltPhoto />
         </motion.div>
 
         <Reveal className="mt-14">
@@ -169,7 +251,7 @@ function Hero() {
             <div className="mx-auto mt-5 grid max-w-md grid-cols-4 divide-x divide-line">
               {([[d(c.D), t("cDays")], [pad(c.H), t("cHours")], [pad(c.M), t("cMins")], [pad(c.S), t("cSecs")]] as const).map(([v, l]) => (
                 <div key={l} className="px-2">
-                  <div className="font-display text-[clamp(1.8rem,7vw,2.8rem)] leading-none text-ink tabular-nums">{v}</div>
+                  <div className="font-display text-[clamp(1.8rem,7vw,2.8rem)] leading-none text-ink tabular-nums"><Flip v={v} /></div>
                   <div className="mt-2 text-xs text-muted">{l}</div>
                 </div>
               ))}
@@ -210,36 +292,103 @@ function Invitation() {
 
 /* ---------------- events ---------------- */
 function Events() {
-  const { t, p, lang } = useI18n();
+  const { t, p, d, lang } = useI18n();
+  const now = Date.now();
+  const [day, setDay] = useState<1 | 2>(now > evStart(EVENTS[4]).getTime() ? 2 : 1);
+  const next = EVENTS.find((e) => evStart(e).getTime() + e.dur * 60000 > now);
   return (
     <section id="events" className="bandhani relative py-20">
       <div aria-hidden className="bandhani-strip absolute inset-x-0 top-0" />
       <div aria-hidden className="bandhani-strip absolute inset-x-0 bottom-0" />
       <div className="gutter mx-auto max-w-3xl">
         <Title kicker={t("eventsKicker")} title={t("eventsTitle")} />
-        {([1, 2] as const).map((day) => (
-          <Reveal key={day} className="mt-10">
-            <p className="font-display text-center text-lg text-gold">{p(DAYS[day].full)}</p>
-            <ul className="mt-6 divide-y divide-line rounded-[24px] border border-line bg-white/80">
-              {EVENTS.filter((e) => e.day === day).map((e) => {
-                const title = p(e.t);
-                return (
-                  <li key={e.t[2]} className="grid gap-1 px-5 py-5 sm:grid-cols-[150px_1fr] sm:gap-6 sm:px-8">
-                    <p className="font-display text-lg text-rose">{fmtTime(e.h, e.m, lang)}</p>
-                    <div>
-                      <p className="font-display text-xl font-medium">{title}</p>
-                      <p className="text-muted">{p(e.x)}</p>
-                      {e.more && <ul className="mt-2 text-sm text-muted">{e.more.map((r) => <li key={r[2]}>{p(r)}</li>)}</ul>}
-                      <a href={gcalUrl(`${title} · ${t("groom")} & ${t("bride")}`, evStart(e), e.dur, e.loc, p(e.x))} target="_blank" rel="noopener"
-                        className="mt-2 inline-block text-sm text-gold underline decoration-gold/40 underline-offset-4 hover:text-rose">+ {t("addCal")}</a>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </Reveal>
-        ))}
+        <div role="tablist" className="mx-auto flex w-fit rounded-full border border-line bg-white/80 p-1">
+          {([1, 2] as const).map((n) => (
+            <button key={n} type="button" role="tab" aria-selected={day === n} onClick={() => setDay(n)}
+              className={`relative cursor-pointer rounded-full px-5 py-2 transition-colors sm:px-7 ${day === n ? "text-white" : "text-muted hover:text-ink"}`}>
+              {day === n && <motion.span layoutId="daytab" className="absolute inset-0 rounded-full bg-rose" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+              <span className="relative">{t(n === 1 ? "sat" : "sun")} · {d(n === 1 ? 23 : 24)}</span>
+            </button>
+          ))}
+        </div>
+        <p className="font-display mt-6 text-center text-lg text-gold">{p(DAYS[day].full)}</p>
+        <AnimatePresence mode="wait">
+          <motion.ul key={day} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.35 }}
+            className="mt-6 divide-y divide-line rounded-[24px] border border-line bg-white/85">
+            {EVENTS.filter((e) => e.day === day).map((e, i) => {
+              const title = p(e.t), isNext = e === next;
+              return (
+                <motion.li key={e.t[2]} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.06 * i }}
+                  className={`grid gap-1 px-5 py-5 transition-colors hover:bg-blush/40 sm:grid-cols-[150px_1fr] sm:gap-6 sm:px-8 ${isNext ? "bg-blush/50" : ""}`}>
+                  <p className="font-display text-lg text-rose">{fmtTime(e.h, e.m, lang)}</p>
+                  <div>
+                    <p className="font-display flex flex-wrap items-center gap-2 text-xl font-medium">
+                      {title}
+                      {isNext && <span className="rounded-full bg-gold px-2.5 py-0.5 font-sans text-xs text-white">{t("next")}</span>}
+                    </p>
+                    <p className="text-muted">{p(e.x)}</p>
+                    {e.more && <ul className="mt-2 text-sm text-muted">{e.more.map((r) => <li key={r[2]}>{p(r)}</li>)}</ul>}
+                    <a href={gcalUrl(`${title} · ${t("groom")} & ${t("bride")}`, evStart(e), e.dur, e.loc, p(e.x))} target="_blank" rel="noopener"
+                      className="mt-2 inline-block text-sm text-gold underline decoration-gold/40 underline-offset-4 hover:text-rose">+ {t("addCal")}</a>
+                  </div>
+                </motion.li>
+              );
+            })}
+          </motion.ul>
+        </AnimatePresence>
       </div>
+    </section>
+  );
+}
+
+/* ---------------- light a diya ---------------- */
+function Diya() {
+  const { t, p } = useI18n();
+  const [lit, setLit] = useState(false);
+  const [b, setB] = useState(0);
+  const light = (e: MouseEvent) => {
+    setLit(true); setB((x) => (lit ? (x + 1) % BLESSINGS.length : Math.floor(Math.random() * BLESSINGS.length)));
+    burst(e.clientX, e.clientY, 40); vibrate(15);
+    try { chime(); } catch { /* audio blocked */ }
+  };
+  const text = `🪔 ${p(BLESSINGS[b])} · ${t("groom")} & ${t("bride")}`;
+  return (
+    <section className="gutter py-20 text-center">
+      <Title kicker={t("diyaKicker")} title={t("diyaTitle")} />
+      <Reveal>
+        <motion.button type="button" onClick={light} whileTap={{ scale: 0.94 }} aria-label={t("diyaTitle")}
+          className="relative mx-auto block h-40 w-44 cursor-pointer">
+          <AnimatePresence>
+            {lit && (
+              <motion.div initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="absolute bottom-16 left-1/2 -translate-x-1/2">
+                <div className="absolute -inset-12 rounded-full bg-[radial-gradient(closest-side,rgba(246,180,80,.45),transparent)]" />
+                <motion.svg viewBox="0 0 20 34" className="relative h-14 w-8 origin-bottom" animate={{ scaleY: [1, 1.12, 0.94, 1.06, 1], rotate: [0, 2, -2, 1, 0] }} transition={{ duration: 1, repeat: Infinity }}>
+                  <path d="M10 1 C18 14 18 24 10 33 C2 24 2 14 10 1 Z" fill="#f2a93b" />
+                  <path d="M10 12 C14 19 14 25 10 31 C6 25 6 19 10 12 Z" fill="#fff1b8" />
+                </motion.svg>
+              </motion.div>
+            )}
+          </AnimatePresence>
+          <svg viewBox="0 0 120 50" className="absolute bottom-0 left-1/2 w-40 -translate-x-1/2" aria-hidden>
+            <path d="M4 14 Q60 66 116 14 Q90 24 60 24 Q30 24 4 14 Z" fill={lit ? "#b8562a" : "#a06a4a"} />
+            <path d="M4 14 Q60 30 116 14" fill="none" stroke="#b08a4a" strokeWidth="2.5" />
+            {[30, 45, 60, 75, 90].map((x) => <circle key={x} cx={x} cy={31} r="2.2" fill="#e9c27a" />)}
+          </svg>
+        </motion.button>
+        <AnimatePresence mode="wait">
+          {lit ? (
+            <motion.div key={b} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-6">
+              <p className="font-display text-2xl text-rose">“{p(BLESSINGS[b])}”</p>
+              <div className="mt-5 flex flex-wrap justify-center gap-3">
+                <a href={`https://wa.me/${PHONE_WA}?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener" className="btn btn-rose">{t("diyaSend")}</a>
+                <button type="button" onClick={light} className="btn btn-line">{t("diyaAgain")}</button>
+              </div>
+            </motion.div>
+          ) : (
+            <motion.p key="hint" exit={{ opacity: 0 }} animate={{ opacity: [0.5, 1, 0.5] }} transition={{ duration: 2, repeat: Infinity }} className="mt-6 text-muted">{t("diyaHint")} ✨</motion.p>
+          )}
+        </AnimatePresence>
+      </Reveal>
     </section>
   );
 }
@@ -337,7 +486,7 @@ function Rsvp() {
         </label>
         <div className="rounded-2xl bg-blush/70 p-4 text-sm whitespace-pre-wrap text-ink">{text}</div>
         <div className="flex flex-wrap items-center gap-3">
-          <a href={`https://wa.me/${PHONE_WA}?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener" className="btn btn-rose">{t("sendWa")}</a>
+          <a href={`https://wa.me/${PHONE_WA}?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener" onClick={() => shower(1500)} className="btn btn-rose">{t("sendWa")}</a>
           <button type="button" onClick={copy} className="btn btn-line">{t("copyMsg")}</button>
           {note && <span className="text-sm text-rose">{note}</span>}
         </div>
@@ -380,15 +529,22 @@ function MusicButton() {
   );
 }
 
+function seen() { try { return sessionStorage.getItem("sv-open") === "1"; } catch { return false; } }
+
 export function Site() {
+  const [open, setOpen] = useState(seen);
+  useEffect(() => { document.body.style.overflow = open ? "" : "hidden"; }, [open]);
+  const onOpen = () => { try { sessionStorage.setItem("sv-open", "1"); } catch { /* ignore */ } setOpen(true); };
   return (
     <>
+      {!open && <Cover onOpen={onOpen} />}
       <Header />
       <main>
         <Hero />
         <Invitation />
         <Events />
         <Venue />
+        <Diya />
         <Rsvp />
       </main>
       <Footer />
