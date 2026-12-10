@@ -207,7 +207,7 @@ function TiltPhoto() {
   return (
     <div onClick={tap} className="relative cursor-pointer">
       <div aria-hidden className="absolute -inset-3 rounded-t-full rounded-b-[28px] border border-gold/60" />
-      <img src={asset("photos", "couple-painting")} alt="Chirag and Ashwika" draggable={false} decoding="async" className="relative aspect-[3/4] w-full rounded-t-full rounded-b-[22px] object-cover object-[50%_30%] shadow-[0_30px_60px_-30px_rgba(59,43,48,.5)] select-none" />
+      <img src={asset("photos", "couple-traditional")} alt="Chirag and Ashwika" draggable={false} decoding="async" className="relative aspect-[3/4] w-full rounded-t-full rounded-b-[22px] object-cover object-[50%_12%] shadow-[0_30px_60px_-30px_rgba(59,43,48,.5)] select-none" />
     </div>
   );
 }
@@ -314,8 +314,9 @@ function Invitation() {
 
 /* ---------------- photo glimpse ---------------- */
 const PHOTOS = [
-  { name: "couple-collage", rot: -4, pos: "50% 45%" },
-  { name: "couple-mirror", rot: 4, pos: "50% 30%" },
+  { name: "couple-mirror", rot: -6, pos: "50% 30%" },
+  { name: "couple-collage", rot: 0, pos: "50% 45%" },
+  { name: "couple-painting", rot: 6, pos: "50% 35%" },
 ];
 
 function Gallery() {
@@ -340,7 +341,7 @@ function Gallery() {
             initial={{ opacity: 0, y: 40, rotate: 0 }} whileInView={{ opacity: 1, y: 0, rotate: ph.rot }} viewport={{ once: true, amount: 0.3 }}
             transition={{ delay: 0.15 * i, duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
             whileHover={{ rotate: 0, zIndex: 20, y: -10 }} whileTap={{ scale: 0.97 }}
-            className={`relative w-[48%] max-w-[320px] cursor-pointer bg-white p-2 pb-8 shadow-[0_24px_50px_-24px_rgba(59,43,48,.55)] sm:p-3 sm:pb-12 ${i === 0 ? "z-10 -mr-3 sm:-mr-6" : "-ml-3 sm:-ml-6"}`}>
+            className={`relative cursor-pointer bg-white p-2 pb-8 shadow-[0_24px_50px_-24px_rgba(59,43,48,.55)] sm:p-3 sm:pb-12 ${i === 1 ? "z-10 w-[40%] max-w-[300px]" : "w-[34%] max-w-[250px]"} ${i === 0 ? "-mr-6 sm:-mr-10" : i === 2 ? "-ml-6 sm:-ml-10" : ""}`}>
             <img src={asset("photos", ph.name)} alt="Chirag and Ashwika" loading="lazy" draggable={false}
               className="aspect-[3/4] w-full object-cover select-none" style={{ objectPosition: ph.pos }} />
             <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-14 -translate-x-1/2 rotate-[-4deg] bg-gold/25" />
