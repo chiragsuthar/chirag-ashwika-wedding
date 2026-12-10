@@ -207,7 +207,7 @@ function TiltPhoto() {
   return (
     <div onClick={tap} className="relative cursor-pointer">
       <div aria-hidden className="absolute -inset-3 rounded-t-full rounded-b-[28px] border border-gold/60" />
-      <img src={asset("photos", "couple-maroon-v3")} alt="Chirag and Ashwika" draggable={false} decoding="async" className="relative aspect-[3/4] w-full rounded-t-full rounded-b-[22px] object-cover object-[50%_12%] shadow-[0_30px_60px_-30px_rgba(59,43,48,.5)] select-none" />
+      <img src={asset("photos", "couple-maroon-hd")} alt="Chirag and Ashwika" draggable={false} decoding="async" className="relative aspect-[3/4] w-full rounded-t-full rounded-b-[22px] object-cover object-[50%_12%] shadow-[0_30px_60px_-30px_rgba(59,43,48,.5)] select-none" />
     </div>
   );
 }
