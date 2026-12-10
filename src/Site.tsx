@@ -215,7 +215,7 @@ function TiltPhoto() {
     <motion.div onPointerMove={move} onPointerLeave={() => { rx.set(0); ry.set(0); }} onClick={tap}
       style={{ rotateX: sx, rotateY: sy, transformPerspective: 900 }} className="relative cursor-pointer">
       <div aria-hidden className="absolute -inset-3 rounded-t-full rounded-b-[28px] border border-gold/60" />
-      <img src={asset("photos", "couple-portrait")} alt="Chirag and Ashwika" draggable={false} className="relative aspect-[3/4] w-full rounded-t-full rounded-b-[22px] object-cover object-[50%_20%] shadow-[0_30px_60px_-30px_rgba(59,43,48,.5)] select-none" />
+      <img src={asset("photos", "couple-traditional")} alt="Chirag and Ashwika" draggable={false} className="relative aspect-[3/4] w-full rounded-t-full rounded-b-[22px] object-cover object-[50%_15%] shadow-[0_30px_60px_-30px_rgba(59,43,48,.5)] select-none" />
     </motion.div>
   );
 }
@@ -316,6 +316,62 @@ function Invitation() {
         <p className="font-medium">{t("brideParents")}</p>
         <p className="mx-auto mt-6 max-w-[60ch] text-muted">{t("p2")}</p>
       </Reveal>
+    </section>
+  );
+}
+
+/* ---------------- photo glimpse ---------------- */
+const PHOTOS = [
+  { name: "couple-mirror", rot: -6, pos: "50% 30%" },
+  { name: "couple-collage", rot: 0, pos: "50% 45%" },
+  { name: "couple-painting", rot: 6, pos: "50% 35%" },
+];
+
+function Gallery() {
+  const { t } = useI18n();
+  const [open, setOpen] = useState<number | null>(null);
+  useEffect(() => {
+    if (open === null) return;
+    const k = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(null);
+      if (e.key === "ArrowRight") setOpen((i) => (i! + 1) % PHOTOS.length);
+      if (e.key === "ArrowLeft") setOpen((i) => (i! + PHOTOS.length - 1) % PHOTOS.length);
+    };
+    addEventListener("keydown", k); document.body.style.overflow = "hidden";
+    return () => { removeEventListener("keydown", k); document.body.style.overflow = ""; };
+  }, [open]);
+  return (
+    <section className="gutter overflow-hidden py-20">
+      <Title kicker={t("galleryKicker")} title={t("galleryTitle")} />
+      <div className="mx-auto flex max-w-4xl items-center justify-center">
+        {PHOTOS.map((ph, i) => (
+          <motion.button key={ph.name} type="button" onClick={() => setOpen(i)} aria-label={`${t("galleryTitle")} ${i + 1}`}
+            initial={{ opacity: 0, y: 40, rotate: 0 }} whileInView={{ opacity: 1, y: 0, rotate: ph.rot }} viewport={{ once: true, amount: 0.3 }}
+            transition={{ delay: 0.15 * i, duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
+            whileHover={{ rotate: 0, scale: 1.06, zIndex: 20, y: -10 }} whileTap={{ scale: 0.97 }}
+            className={`relative cursor-pointer bg-white p-2 pb-8 shadow-[0_24px_50px_-24px_rgba(59,43,48,.55)] sm:p-3 sm:pb-12 ${i === 1 ? "z-10 w-[40%] max-w-[300px]" : "w-[34%] max-w-[250px]"} ${i === 0 ? "-mr-6 sm:-mr-10" : i === 2 ? "-ml-6 sm:-ml-10" : ""}`}>
+            <img src={asset("photos", ph.name)} alt="Chirag and Ashwika" loading="lazy" draggable={false}
+              className="aspect-[3/4] w-full object-cover select-none" style={{ objectPosition: ph.pos }} />
+            <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-14 -translate-x-1/2 rotate-[-4deg] bg-gold/25" />
+          </motion.button>
+        ))}
+      </div>
+      <p className="mt-8 text-center text-sm text-muted">{t("galleryHint")}</p>
+      <AnimatePresence>
+        {open !== null && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(null)}
+            className="fixed inset-0 z-[60] grid cursor-zoom-out place-items-center bg-ink/85 p-4 backdrop-blur-sm" role="dialog" aria-modal>
+            <motion.img key={open} src={asset("photos", PHOTOS[open].name)} alt="Chirag and Ashwika"
+              initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} transition={{ duration: 0.35 }}
+              onClick={(e) => { e.stopPropagation(); setOpen((open + 1) % PHOTOS.length); }}
+              className="max-h-[85vh] max-w-full cursor-pointer rounded-xl border-4 border-white object-contain shadow-2xl" />
+            <div className="absolute bottom-6 flex gap-2">
+              {PHOTOS.map((_, i) => <span key={i} className={`h-2 w-2 rounded-full ${i === open ? "bg-white" : "bg-white/40"}`} />)}
+            </div>
+            <button type="button" aria-label="Close" onClick={() => setOpen(null)} className="absolute top-4 right-4 grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-white/15 text-2xl text-white">×</button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
@@ -528,6 +584,7 @@ export function Site() {
       <main>
         <Hero />
         <Invitation />
+        <Gallery />
         <Events />
         <Venue />
         <Rsvp />
