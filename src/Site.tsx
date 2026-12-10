@@ -42,6 +42,40 @@ function Title({ kicker, title }: { kicker: string; title: string }) {
   );
 }
 
+/** Toran: a garland of mango leaves and marigolds, hung at the door for auspicious days. */
+function Toran() {
+  const W = 1200, n = 15;
+  const pts = Array.from({ length: n }, (_, i) => { const x = (i + 0.5) * (W / n); return { x, y: 18 + Math.sin((i / (n - 1)) * Math.PI) * 26 }; });
+  return (
+    <svg viewBox={`0 0 ${W} 130`} preserveAspectRatio="none" aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-20 w-full sm:h-28">
+      <path d={`M0 14 Q${W / 2} 58 ${W} 14`} fill="none" stroke="#b08a4a" strokeWidth="2" />
+      {pts.map((p, i) => (
+        <g key={i} className="toran-sway" style={{ animationDelay: `${(i % 5) * 0.4}s`, transformOrigin: `${p.x}px ${p.y}px` }}>
+          <path d={`M${p.x} ${p.y} q-13 22 0 50 q13 -28 0 -50`} fill={i % 2 ? "#6f9a6a" : "#5c8a5c"} opacity=".85" />
+          <path d={`M${p.x} ${p.y + 4} v42`} stroke="#3f6b45" strokeWidth="1" opacity=".6" />
+          {i % 2 === 0 && <circle cx={p.x} cy={p.y + 58} r="7" fill="#e9a23b" />}
+          {i % 2 === 0 && <circle cx={p.x} cy={p.y + 58} r="3" fill="#f6c76a" />}
+        </g>
+      ))}
+      {pts.map((p, i) => <circle key={`m${i}`} cx={p.x} cy={p.y - 2} r="6.5" fill={i % 2 ? "#f2b84b" : "#e07b24"} />)}
+    </svg>
+  );
+}
+
+/** A small gold rangoli motif for card corners. */
+function Rangoli({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 60 60" aria-hidden className={`absolute h-12 w-12 text-gold/70 ${className}`}>
+      <g fill="none" stroke="currentColor" strokeWidth="1.3">
+        <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
+        {[0, 45, 90].map((a) => <path key={a} transform={`rotate(${a - 45} 12 12)`} d="M12 12 C 20 4, 30 8, 34 14 C 28 18, 20 18, 12 12 Z" />)}
+        <path d="M2 30 Q 18 30 30 18 Q 30 6 30 2" strokeDasharray="1 4" strokeLinecap="round" strokeWidth="2.2" />
+        <circle cx="40" cy="6" r="1.8" fill="currentColor" stroke="none" /><circle cx="6" cy="40" r="1.8" fill="currentColor" stroke="none" />
+      </g>
+    </svg>
+  );
+}
+
 /* ---------------- header ---------------- */
 function Header() {
   const { lang, setLang } = useI18n();
@@ -87,16 +121,21 @@ function Hero() {
   const nameCls = lang === "en" ? "font-script text-[clamp(3.6rem,13vw,6.5rem)] leading-[1.05]" : "font-display text-[clamp(2.8rem,10vw,5rem)] leading-[1.25] font-medium";
   return (
     <section id="top" className="relative overflow-hidden pt-28 pb-20">
+      <div className="absolute inset-x-0 top-[calc(56px+env(safe-area-inset-top))]"><Toran /></div>
       <div aria-hidden className="pointer-events-none absolute inset-0">
         {PETALS.map((p, i) => <span key={i} className="petal" style={{ left: p.left, animationDelay: p.delay, animationDuration: p.dur, scale: String(p.scale) }} />)}
         <div className="absolute inset-x-0 top-0 h-[70%] bg-[radial-gradient(60%_60%_at_50%_0%,var(--color-blush),transparent)]" />
       </div>
       <div className="gutter relative mx-auto max-w-3xl text-center">
-        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }}>
+        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="pt-16 sm:pt-20">
           <Art name="ganesh" className="h-16 w-16 text-gold" />
           <p className="mt-2 text-sm text-muted">{t("mantra")}</p>
         </motion.div>
-        <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 1 }} className="kicker mt-8">{t("shubh")}</motion.p>
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 1 }} className="mt-8">
+          <p lang="gu" className="text-2xl text-rose" style={{ fontFamily: '"Noto Serif Gujarati", serif' }}>ભલે પધાર્યા</p>
+          {t("welcome") && <p className="text-xs text-muted">{t("welcome")}</p>}
+          <p className="kicker mt-4">{t("shubh")}</p>
+        </motion.div>
         <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 1.2 }} className="mt-4 text-rose">
           <span className={`block ${nameCls}`}>{t("groom")}</span>
           <span className="font-display my-1 block text-2xl text-gold italic">&amp;</span>
@@ -148,9 +187,11 @@ function Invitation() {
   const name = (k: "groom" | "bride") => `${t("chi")} ${t(k)}`.trim();
   return (
     <section id="invite" className="gutter py-20">
-      <Reveal className="mx-auto max-w-3xl rounded-[28px] border border-line bg-white/70 px-6 py-14 text-center shadow-[0_30px_80px_-50px_rgba(168,69,95,.45)] sm:px-14">
+      <Reveal className="relative mx-auto max-w-3xl rounded-[28px] border border-line bg-white/70 px-6 py-14 text-center shadow-[0_30px_80px_-50px_rgba(168,69,95,.45)] sm:px-14">
+        <Rangoli className="top-3 left-3" /><Rangoli className="top-3 right-3 -scale-x-100" />
+        <Rangoli className="bottom-3 left-3 -scale-y-100" /><Rangoli className="right-3 bottom-3 -scale-100" />
         <p className="mx-auto max-w-xl text-xs leading-relaxed text-muted">{MANTRAS.map((m) => `॥ ${p(m)} ॥`).join("  ")}</p>
-        <h2 className="font-display mt-6 text-[clamp(1.8rem,5vw,2.6rem)] font-medium text-rose">{t("letterTitle")}</h2>
+        <h2 className="font-display mt-6 text-[clamp(1.8rem,5vw,2.6rem)] font-medium text-rose"><span className="text-gold">卐</span> {t("letterTitle")} <span className="text-gold">卐</span></h2>
         <Divider />
         <p className="font-display text-lg">{t("dear")}</p>
         <p className="mx-auto mt-4 max-w-[60ch] text-muted">{t("p1")}</p>
@@ -171,7 +212,9 @@ function Invitation() {
 function Events() {
   const { t, p, lang } = useI18n();
   return (
-    <section id="events" className="bg-blush/60 py-20">
+    <section id="events" className="bandhani relative py-20">
+      <div aria-hidden className="bandhani-strip absolute inset-x-0 top-0" />
+      <div aria-hidden className="bandhani-strip absolute inset-x-0 bottom-0" />
       <div className="gutter mx-auto max-w-3xl">
         <Title kicker={t("eventsKicker")} title={t("eventsTitle")} />
         {([1, 2] as const).map((day) => (
@@ -308,7 +351,8 @@ function Rsvp() {
 function Footer() {
   const { t, d } = useI18n();
   return (
-    <footer className="gutter bg-blush/60 py-16 text-center">
+    <footer className="gutter bandhani relative py-16 text-center">
+      <div aria-hidden className="bandhani-strip absolute inset-x-0 top-0" />
       <Art name="mono" className="h-24 w-24 text-gold" />
       <p className="kicker mt-6">{t("hostTitle")}</p>
       <p className="font-display mt-3 text-xl">{t("host1")}</p>

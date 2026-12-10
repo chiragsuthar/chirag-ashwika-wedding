@@ -48,6 +48,30 @@ html:not([lang="en"]) .kicker { letter-spacing: .04em; text-transform: none; fon
 .option { cursor: pointer; border: 1px solid var(--color-line); border-radius: 999px; padding: .45rem 1rem; background: #fff; font-size: .95rem; transition: all .2s; }
 .option[aria-pressed="true"] { border-color: var(--color-rose); background: var(--color-rose); color: #fff; }
 
+/* Bandhani (Gujarati tie-dye): clusters of four dots with a centre dot, very soft */
+.bandhani {
+  background-color: color-mix(in srgb, var(--color-blush) 60%, transparent);
+  background-image:
+    radial-gradient(circle, rgb(168 69 95 / .16) 1.6px, transparent 2.2px),
+    radial-gradient(circle, rgb(168 69 95 / .16) 1.6px, transparent 2.2px),
+    radial-gradient(circle, rgb(176 138 74 / .22) 1.2px, transparent 1.8px);
+  background-size: 28px 28px, 28px 28px, 28px 28px;
+  background-position: 0 0, 7px 7px, 3.5px 3.5px;
+}
+/* a dotted bandhani border strip */
+.bandhani-strip {
+  height: 14px;
+  background-image:
+    radial-gradient(circle, var(--color-rose) 2.2px, transparent 2.8px),
+    radial-gradient(circle, var(--color-gold) 1.6px, transparent 2.2px);
+  background-size: 18px 14px, 18px 14px;
+  background-position: 0 50%, 9px 50%;
+  background-repeat: repeat-x;
+  opacity: .55;
+}
+.toran-sway { transform-origin: 50% 0; animation: sway 5s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { rotate: -2.5deg; } 50% { rotate: 2.5deg; } }
+
 /* falling petals in the opening */
 .petal {
   position: absolute; top: -8%; width: 12px; height: 16px; border-radius: 70% 0 70% 0; opacity: .7;

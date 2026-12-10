@@ -9,6 +9,7 @@ export const C = {
   fAttend: ["આપ પધારશો?", "क्या आप पधारेंगे?", "Will you attend?"],
   jaanLine: ["જાન રવિવારે બપોરે ૩:૦૦ કલાકે ન્યૂ ચાંદખેડાથી નીકળશે.", "बारात रविवार दोपहर ३:०० बजे न्यू चांदखेडा से निकलेगी।", "The Jaan sets off from New Chandkheda at 3:00 PM on Sunday."],
   music: ["સંગીત", "संगीत", "Music"],
+  welcome: ["", "स्वागत है", "Welcome"],
   month: ["જાન્યુઆરી ૨૦૨૭", "जनवरी २०२७", "January 2027"],
   sat: ["શનિવાર", "शनिवार", "Saturday"],
   sun: ["રવિવાર", "रविवार", "Sunday"],
