@@ -3,7 +3,7 @@ import QRCode from "qrcode";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import {
   BLESSINGS, DAYS, EVENTS, HOME_MAPS_URL, LANGS, MANTRAS, MAPS_URL, PHONE_DISPLAY, PHONE_WA, WEDDING_UTC,
-  evStart, fmtTime, gcalUrl, rsvpMessage,
+  evStart, fmtTime, gcalUrl,
 } from "./data";
 import { useI18n } from "./i18n";
 import { musicSnapshot, startMusic, stopMusic, subscribeMusic } from "./music";
@@ -462,69 +462,6 @@ function Venue() {
   );
 }
 
-/* ---------------- RSVP ---------------- */
-function Rsvp() {
-  const { t, p, d, lang } = useI18n();
-  const [name, setName] = useState("");
-  const [yes, setYes] = useState(true);
-  const [n, setN] = useState(2);
-  const [d1, setD1] = useState(true);
-  const [d2, setD2] = useState(true);
-  const [msg, setMsg] = useState("");
-  const [note, setNote] = useState<string | null>(null);
-  const text = rsvpMessage(lang, name, n, d1, d2, msg, yes);
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(text); setNote(t("copied")); } catch { setNote(t("copyFail")); }
-    setTimeout(() => setNote(null), 2000);
-  };
-  return (
-    <section id="rsvp" className="gutter py-20">
-      <Title kicker={t("rsvpKicker")} title={t("rsvpTitle")} />
-      <Reveal className="double-gold mx-auto grid max-w-2xl gap-5 rounded-[28px] bg-white/85 p-7 sm:p-11">
-        <label className="grid gap-2 text-sm text-muted">{t("fName")}
-          <input id="rsvp-name" className="field" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
-        </label>
-        <div className="grid gap-2 text-sm text-muted">{t("fAttend")}
-          <div className="flex flex-wrap gap-2">
-            <button type="button" className="option" aria-pressed={yes} onClick={() => setYes(true)}>{t("attendYes")}</button>
-            <button type="button" className="option" aria-pressed={!yes} onClick={() => setYes(false)}>{t("attendNo")}</button>
-          </div>
-        </div>
-        {yes && (
-          <>
-            <div className="grid gap-2 text-sm text-muted">{t("fGuests")}
-              <div className="flex w-fit items-center rounded-full border border-line bg-white">
-                <button type="button" aria-label="−" className="h-10 w-10 cursor-pointer text-lg text-ink" onClick={() => setN((v) => Math.max(1, v - 1))}>−</button>
-                <span className="w-8 text-center text-base text-ink tabular-nums">{d(n)}</span>
-                <button type="button" aria-label="+" className="h-10 w-10 cursor-pointer text-lg text-ink" onClick={() => setN((v) => Math.min(30, v + 1))}>+</button>
-              </div>
-            </div>
-            <div className="grid gap-2 text-sm text-muted">{t("fDays")}
-              <div className="flex flex-wrap gap-2">
-                <button type="button" className="option" aria-pressed={d1} onClick={() => setD1(!d1)}>{t("day1Opt")}</button>
-                <button type="button" className="option" aria-pressed={d2} onClick={() => setD2(!d2)}>{t("day2Opt")}</button>
-              </div>
-            </div>
-          </>
-        )}
-        <label className="grid gap-2 text-sm text-muted">{t("fMsg")}
-          <div className="flex flex-wrap gap-2">
-            {BLESSINGS.map((b) => <button key={b[2]} type="button" className="option !text-xs" onClick={() => setMsg(p(b))}>{p(b)}</button>)}
-          </div>
-          <textarea id="rsvp-msg" className="field min-h-24" value={msg} onChange={(e) => setMsg(e.target.value)} />
-        </label>
-        <div className="rounded-2xl bg-blush/70 p-4 text-sm whitespace-pre-wrap text-ink">{text}</div>
-        <div className="flex flex-wrap items-center gap-3">
-          <a href={`https://wa.me/${PHONE_WA}?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener" onClick={() => shower(1500)} className="btn btn-rose">{t("sendWa")}</a>
-          <button type="button" onClick={copy} className="btn btn-line">{t("copyMsg")}</button>
-          {note && <span className="text-sm text-rose">{note}</span>}
-        </div>
-        <p className="text-xs text-muted">{t("waNote")}</p>
-      </Reveal>
-    </section>
-  );
-}
-
 /* ---------------- footer & music ---------------- */
 function Footer() {
   const { t, d } = useI18n();
@@ -579,7 +516,6 @@ export function Site() {
         <Gallery />
         <Events />
         <Venue />
-        <Rsvp />
       </main>
       <Footer />
       <MusicButton />
