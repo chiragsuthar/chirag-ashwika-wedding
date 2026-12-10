@@ -341,58 +341,6 @@ function Events() {
   );
 }
 
-/* ---------------- light a diya ---------------- */
-function Diya() {
-  const { t, p } = useI18n();
-  const [lit, setLit] = useState(false);
-  const [b, setB] = useState(0);
-  const light = (e: MouseEvent) => {
-    setLit(true); setB((x) => (lit ? (x + 1) % BLESSINGS.length : Math.floor(Math.random() * BLESSINGS.length)));
-    burst(e.clientX, e.clientY, 40); vibrate(15);
-    try { chime(); } catch { /* audio blocked */ }
-  };
-  const text = `🪔 ${p(BLESSINGS[b])} · ${t("groom")} & ${t("bride")}`;
-  return (
-    <section className="gutter py-20 text-center">
-      <Title kicker={t("diyaKicker")} title={t("diyaTitle")} />
-      <Reveal>
-        <motion.button type="button" onClick={light} whileTap={{ scale: 0.94 }} aria-label={t("diyaTitle")}
-          className="relative mx-auto block h-40 w-44 cursor-pointer">
-          <AnimatePresence>
-            {lit && (
-              <motion.div initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="absolute bottom-16 left-1/2 -translate-x-1/2">
-                <div className="absolute -inset-12 rounded-full bg-[radial-gradient(closest-side,rgba(246,180,80,.45),transparent)]" />
-                <motion.svg viewBox="0 0 20 34" className="relative h-14 w-8 origin-bottom" animate={{ scaleY: [1, 1.12, 0.94, 1.06, 1], rotate: [0, 2, -2, 1, 0] }} transition={{ duration: 1, repeat: Infinity }}>
-                  <path d="M10 1 C18 14 18 24 10 33 C2 24 2 14 10 1 Z" fill="#f2a93b" />
-                  <path d="M10 12 C14 19 14 25 10 31 C6 25 6 19 10 12 Z" fill="#fff1b8" />
-                </motion.svg>
-              </motion.div>
-            )}
-          </AnimatePresence>
-          <svg viewBox="0 0 120 50" className="absolute bottom-0 left-1/2 w-40 -translate-x-1/2" aria-hidden>
-            <path d="M4 14 Q60 66 116 14 Q90 24 60 24 Q30 24 4 14 Z" fill={lit ? "#b8562a" : "#a06a4a"} />
-            <path d="M4 14 Q60 30 116 14" fill="none" stroke="#b08a4a" strokeWidth="2.5" />
-            {[30, 45, 60, 75, 90].map((x) => <circle key={x} cx={x} cy={31} r="2.2" fill="#e9c27a" />)}
-          </svg>
-        </motion.button>
-        <AnimatePresence mode="wait">
-          {lit ? (
-            <motion.div key={b} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-6">
-              <p className="font-display text-2xl text-rose">“{p(BLESSINGS[b])}”</p>
-              <div className="mt-5 flex flex-wrap justify-center gap-3">
-                <a href={`https://wa.me/${PHONE_WA}?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener" className="btn btn-rose">{t("diyaSend")}</a>
-                <button type="button" onClick={light} className="btn btn-line">{t("diyaAgain")}</button>
-              </div>
-            </motion.div>
-          ) : (
-            <motion.p key="hint" exit={{ opacity: 0 }} animate={{ opacity: [0.5, 1, 0.5] }} transition={{ duration: 2, repeat: Infinity }} className="mt-6 text-muted">{t("diyaHint")} ✨</motion.p>
-          )}
-        </AnimatePresence>
-      </Reveal>
-    </section>
-  );
-}
-
 /* ---------------- addresses with QR codes ---------------- */
 function QR({ url, label }: { url: string; label: string }) {
   const [svg, setSvg] = useState("");
@@ -544,7 +492,6 @@ export function Site() {
         <Invitation />
         <Events />
         <Venue />
-        <Diya />
         <Rsvp />
       </main>
       <Footer />
