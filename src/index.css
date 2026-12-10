@@ -39,7 +39,7 @@ html:not([lang="en"]) .kicker { letter-spacing: .04em; text-transform: none; fon
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 999px; padding: .75rem 1.6rem;
   font-family: var(--fb); font-weight: 500; letter-spacing: .04em; text-decoration: none; cursor: pointer; transition: background .25s, color .25s, border-color .25s;
 }
-.btn-rose { background: var(--color-rose); color: #fff; }
+.btn-rose { background: linear-gradient(135deg, #b9566f, #8f364e); color: #fff; box-shadow: 0 12px 26px -14px rgb(143 54 78 / .8); }
 .btn-rose:hover { background: #8f364e; }
 .btn-line { border: 1px solid var(--color-gold); color: var(--color-ink); }
 .btn-line:hover { background: var(--color-blush); }
@@ -71,6 +71,23 @@ html:not([lang="en"]) .kicker { letter-spacing: .04em; text-transform: none; fon
 }
 .toran-sway { transform-origin: 50% 0; animation: sway 5s ease-in-out infinite; }
 @keyframes sway { 0%, 100% { rotate: -2.5deg; } 50% { rotate: 2.5deg; } }
+
+/* gold-shimmer lettering */
+.shimmer {
+  background: linear-gradient(100deg, var(--color-rose) 20%, #c49a52 38%, #ecd39a 50%, #c49a52 62%, var(--color-rose) 80%);
+  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: shimmer 7s linear infinite;
+}
+@keyframes shimmer { to { background-position: -250% 0; } }
+/* jharokha arch top + fine double gold border */
+.arch { border-top-left-radius: 50% 130px; border-top-right-radius: 50% 130px; }
+.double-gold { box-shadow: inset 0 0 0 1px rgb(176 138 74 / .55), inset 0 0 0 7px rgb(255 255 255 / .9), inset 0 0 0 8px rgb(176 138 74 / .35), 0 30px 80px -50px rgb(168 69 95 / .5); }
+.mandala-spin { animation: spin 140s linear infinite; }
+@keyframes spin { to { rotate: 360deg; } }
+.bandhani-light {
+  background-image: radial-gradient(circle, rgb(236 211 154 / .35) 1.5px, transparent 2.1px), radial-gradient(circle, rgb(236 211 154 / .35) 1.5px, transparent 2.1px);
+  background-size: 28px 28px; background-position: 0 0, 14px 14px;
+}
 
 /* falling petals in the opening */
 .petal {

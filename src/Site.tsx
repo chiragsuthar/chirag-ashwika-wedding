@@ -20,7 +20,12 @@ function Divider() {
   return (
     <div aria-hidden className="mx-auto my-6 flex max-w-[220px] items-center gap-3 text-gold">
       <span className="h-px flex-1 bg-gold/60" />
-      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor"><path d="M12 2c1.5 4 4 6.5 8 8-4 1.5-6.5 4-8 8-1.5-4-4-6.5-8-8 4-1.5 6.5-4 8-8z" /></svg>
+      <svg viewBox="0 0 48 24" className="h-6 w-12" fill="none" stroke="currentColor" strokeWidth="1.2">
+        <path d="M24 3c3.2 4.2 3.2 9.6 0 15-3.2-5.4-3.2-10.8 0-15z" fill="currentColor" fillOpacity=".15" />
+        <path d="M24 18c-4.5-1-9-4.2-11-9.4 5.2.2 9.2 3.4 11 9.4z" /><path d="M24 18c4.5-1 9-4.2 11-9.4-5.2.2-9.2 3.4-11 9.4z" />
+        <path d="M24 18c-6.4 1.2-12.6.2-17.6-3 6.2-2.2 12.4-1.2 17.6 3z" /><path d="M24 18c6.4 1.2 12.6.2 17.6-3-6.2-2.2-12.4-1.2-17.6 3z" />
+        <circle cx="24" cy="21.5" r="1.3" fill="currentColor" stroke="none" />
+      </svg>
       <span className="h-px flex-1 bg-gold/60" />
     </div>
   );
@@ -40,6 +45,26 @@ function Title({ kicker, title }: { kicker: string; title: string }) {
       <h2 className="font-display mt-3 text-[clamp(2rem,5.5vw,3.2rem)] leading-tight font-medium text-rose">{title}</h2>
       <Divider />
     </Reveal>
+  );
+}
+
+/** A fine gold mandala, drawn as rings of petals. */
+function Mandala({ className = "" }: { className?: string }) {
+  const rings = [{ n: 12, r: 40, l: 22, w: 10 }, { n: 18, r: 66, l: 22, w: 9 }, { n: 24, r: 90, l: 18, w: 7 }, { n: 36, r: 110, l: 12, w: 5 }];
+  return (
+    <svg viewBox="-128 -128 256 256" aria-hidden className={className} fill="none" stroke="#b08a4a" strokeWidth=".9">
+      <circle r="22" /><circle r="15" strokeDasharray="2 3" />
+      {rings.map((g, k) => (
+        <g key={k}>
+          {Array.from({ length: g.n }, (_, i) => {
+            const a = (360 / g.n) * i + (k % 2 ? 180 / g.n : 0), y0 = -g.r + g.l / 2, y1 = -g.r - g.l / 2;
+            return <path key={i} transform={`rotate(${a})`} d={`M0 ${y0} C ${g.w} ${y0 - 4}, ${g.w} ${y1 + 4}, 0 ${y1} C ${-g.w} ${y1 + 4}, ${-g.w} ${y0 - 4}, 0 ${y0} Z`} />;
+          })}
+          <circle r={g.r + g.l / 2 + 3} strokeOpacity=".5" />
+        </g>
+      ))}
+      {Array.from({ length: 48 }, (_, i) => <circle key={i} transform={`rotate(${i * 7.5}) translate(0 -123)`} r="1.4" fill="#b08a4a" stroke="none" />)}
+    </svg>
   );
 }
 
@@ -206,7 +231,9 @@ function Hero() {
         className="absolute inset-x-0 top-[calc(56px+env(safe-area-inset-top))] z-[2] h-20 cursor-pointer sm:h-28"><Toran /></button>
       <div aria-hidden className="pointer-events-none absolute inset-0">
         {PETALS.map((p, i) => <span key={i} className="petal" style={{ left: p.left, animationDelay: p.delay, animationDuration: p.dur, scale: String(p.scale) }} />)}
-        <div className="absolute inset-x-0 top-0 h-[70%] bg-[radial-gradient(60%_60%_at_50%_0%,var(--color-blush),transparent)]" />
+        <div className="absolute -top-24 left-1/2 h-[520px] w-[520px] -translate-x-[85%] rounded-full bg-[#f6d3d9] opacity-70 blur-3xl" />
+        <div className="absolute top-0 left-1/2 h-[480px] w-[480px] -translate-x-[15%] rounded-full bg-[#fbe2c6] opacity-70 blur-3xl" />
+        <div className="absolute top-[520px] left-1/2 h-[440px] w-[440px] -translate-x-1/2 rounded-full bg-[#f4dcd2] opacity-60 blur-3xl" />
       </div>
       <div className="gutter relative mx-auto max-w-3xl text-center">
         <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="pt-16 sm:pt-20">
@@ -218,10 +245,13 @@ function Hero() {
           {t("welcome") && <p className="text-xs text-muted">{t("welcome")}</p>}
           <p className="kicker mt-4">{t("shubh")}</p>
         </motion.div>
-        <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 1.2 }} className="mt-4 text-rose">
-          <motion.button type="button" onClick={(e) => burst(e.clientX, e.clientY, 60)} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className={`block w-full cursor-pointer ${nameCls}`}>{t("groom")}</motion.button>
+        <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 1.2 }} className="relative isolate mt-4 text-rose">
+          <div aria-hidden className="pointer-events-none absolute top-1/2 left-1/2 -z-10 w-[min(540px,118vw)] -translate-x-1/2 -translate-y-1/2 opacity-25">
+            <Mandala className="mandala-spin w-full" />
+          </div>
+          <motion.button type="button" onClick={(e) => burst(e.clientX, e.clientY, 60)} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className={`shimmer block w-full cursor-pointer ${nameCls}`}>{t("groom")}</motion.button>
           <span className="font-display my-1 block text-2xl text-gold italic">&amp;</span>
-          <motion.button type="button" onClick={(e) => burst(e.clientX, e.clientY, 60)} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className={`block w-full cursor-pointer ${nameCls}`}>{t("bride")}</motion.button>
+          <motion.button type="button" onClick={(e) => burst(e.clientX, e.clientY, 60)} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className={`shimmer block w-full cursor-pointer ${nameCls}`}>{t("bride")}</motion.button>
         </motion.h1>
         <p className="mt-2 text-xs text-muted">✿ {t("tapNames")} ✿</p>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1, duration: 1 }}>
@@ -269,9 +299,9 @@ function Invitation() {
   const name = (k: "groom" | "bride") => `${t("chi")} ${t(k)}`.trim();
   return (
     <section id="invite" className="gutter py-20">
-      <Reveal className="relative mx-auto max-w-3xl rounded-[28px] border border-line bg-white/70 px-6 py-14 text-center shadow-[0_30px_80px_-50px_rgba(168,69,95,.45)] sm:px-14">
-        <Rangoli className="top-3 left-3" /><Rangoli className="top-3 right-3 -scale-x-100" />
-        <Rangoli className="bottom-3 left-3 -scale-y-100" /><Rangoli className="right-3 bottom-3 -scale-100" />
+      <Reveal className="arch double-gold relative mx-auto max-w-3xl rounded-b-[28px] bg-white/80 px-6 pt-24 pb-14 text-center sm:px-14">
+        <Art name="ganesh" className="absolute top-8 left-1/2 h-12 w-12 -translate-x-1/2 text-gold" />
+        <Rangoli className="bottom-4 left-4 -scale-y-100" /><Rangoli className="right-4 bottom-4 -scale-100" />
         <p className="mx-auto max-w-xl text-xs leading-relaxed text-muted">{MANTRAS.map((m) => `॥ ${p(m)} ॥`).join("  ")}</p>
         <h2 className="font-display mt-6 text-[clamp(1.8rem,5vw,2.6rem)] font-medium text-rose"><span className="text-gold">卐</span> {t("letterTitle")} <span className="text-gold">卐</span></h2>
         <Divider />
@@ -314,14 +344,17 @@ function Events() {
         <p className="font-display mt-6 text-center text-lg text-gold">{p(DAYS[day].full)}</p>
         <AnimatePresence mode="wait">
           <motion.ul key={day} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.35 }}
-            className="mt-6 divide-y divide-line rounded-[24px] border border-line bg-white/85">
+            className="relative mt-8">
+            <span aria-hidden className="absolute top-3 bottom-3 left-[88px] w-px bg-gradient-to-b from-gold/0 via-gold/70 to-gold/0 sm:left-[150px]" />
             {EVENTS.filter((e) => e.day === day).map((e, i) => {
               const title = p(e.t), isNext = e === next;
               return (
                 <motion.li key={e.t[2]} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.06 * i }}
-                  className={`grid gap-1 px-5 py-5 transition-colors hover:bg-blush/40 sm:grid-cols-[150px_1fr] sm:gap-6 sm:px-8 ${isNext ? "bg-blush/50" : ""}`}>
-                  <p className="font-display text-lg text-rose">{fmtTime(e.h, e.m, lang)}</p>
-                  <div>
+                  className="relative grid grid-cols-[76px_1fr] gap-6 py-3 sm:grid-cols-[138px_1fr]">
+                  <p className="font-display pt-4 text-right text-sm leading-snug text-rose sm:text-lg">{fmtTime(e.h, e.m, lang)}</p>
+                  <span aria-hidden className={`absolute top-[26px] left-[82px] h-3 w-3 rounded-full ring-4 ring-[#fbefe9] sm:left-[144px] ${isNext ? "bg-rose" : "bg-gold"}`} />
+                  {isNext && <motion.span aria-hidden className="absolute top-[26px] left-[82px] h-3 w-3 rounded-full bg-rose sm:left-[144px]" animate={{ scale: [1, 2.6], opacity: [0.6, 0] }} transition={{ duration: 1.8, repeat: Infinity }} />}
+                  <div className={`rounded-2xl border bg-white/90 p-4 shadow-[0_14px_30px_-24px_rgba(59,43,48,.5)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-22px_rgba(168,69,95,.45)] sm:p-5 ${isNext ? "border-rose/40" : "border-line"}`}>
                     <p className="font-display flex flex-wrap items-center gap-2 text-xl font-medium">
                       {title}
                       {isNext && <span className="rounded-full bg-gold px-2.5 py-0.5 font-sans text-xs text-white">{t("next")}</span>}
@@ -366,7 +399,7 @@ function Venue() {
       <p className="-mt-2 mb-10 text-sm text-muted">{t("scanHint")}</p>
       <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-2">
         {places.map((pl, i) => (
-          <Reveal key={pl.url} delay={i * 0.12} className="flex flex-col items-center rounded-[28px] border border-line bg-white/80 px-6 py-10">
+          <Reveal key={pl.url} delay={i * 0.12} className="arch double-gold flex flex-col items-center rounded-b-[28px] bg-white/85 px-6 pt-16 pb-10">
             <Art name={pl.art} className="h-14 w-14 text-rose-soft" />
             <p className="kicker mt-4">{pl.label}</p>
             <p className="font-display mt-2 text-2xl font-medium text-rose">{pl.name}</p>
@@ -399,7 +432,7 @@ function Rsvp() {
   return (
     <section id="rsvp" className="gutter py-20">
       <Title kicker={t("rsvpKicker")} title={t("rsvpTitle")} />
-      <Reveal className="mx-auto grid max-w-2xl gap-5 rounded-[28px] border border-line bg-white/80 p-6 sm:p-10">
+      <Reveal className="double-gold mx-auto grid max-w-2xl gap-5 rounded-[28px] bg-white/85 p-7 sm:p-11">
         <label className="grid gap-2 text-sm text-muted">{t("fName")}
           <input id="rsvp-name" className="field" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
         </label>
@@ -447,17 +480,22 @@ function Rsvp() {
 /* ---------------- footer & music ---------------- */
 function Footer() {
   const { t, d } = useI18n();
+  const goldText = "text-[#ecd39a]";
   return (
-    <footer className="gutter bandhani relative py-16 text-center">
-      <div aria-hidden className="bandhani-strip absolute inset-x-0 top-0" />
-      <Art name="mono" className="h-24 w-24 text-gold" />
-      <p className="kicker mt-6">{t("hostTitle")}</p>
-      <p className="font-display mt-3 text-xl">{t("host1")}</p>
-      <p className="font-display text-xl">{t("host2")}</p>
-      <p className="font-display text-xl">{t("host3")}</p>
-      <p className="mx-auto mt-3 max-w-md text-sm text-muted">{t("hostAddr")}</p>
-      <p className="mt-3">{t("mobile")} <a href={`tel:+91${PHONE_DISPLAY.replace(/\s/g, "")}`} className="text-rose no-underline">{d(PHONE_DISPLAY)}</a></p>
-      <p className="font-script mt-10 text-3xl text-rose">Chirag &amp; Ashwika</p>
+    <footer className="relative overflow-hidden bg-gradient-to-b from-[#8f364e] to-[#5e1f31] pt-32 pb-16 text-center text-ivory">
+      <div aria-hidden className="bandhani-light pointer-events-none absolute inset-0 opacity-60" />
+      <div className="absolute inset-x-0 top-0 h-20 sm:h-28"><Toran /></div>
+      <div className="gutter relative">
+        <Art name="mono" className={`h-24 w-24 ${goldText}`} />
+        <p className={`mt-6 text-sm tracking-[.2em] uppercase ${goldText}`}>{t("hostTitle")}</p>
+        <p className="font-display mt-3 text-xl">{t("host1")}</p>
+        <p className="font-display text-xl">{t("host2")}</p>
+        <p className="font-display text-xl">{t("host3")}</p>
+        <p className="mx-auto mt-4 max-w-md text-sm text-ivory/75">{t("hostAddr")}</p>
+        <p className="mt-3">{t("mobile")} <a href={`tel:+91${PHONE_DISPLAY.replace(/\s/g, "")}`} className={`${goldText} no-underline`}>{d(PHONE_DISPLAY)}</a></p>
+        <div aria-hidden className={`mx-auto my-8 flex max-w-[220px] items-center gap-3 ${goldText}`}><span className="h-px flex-1 bg-current opacity-50" />✦<span className="h-px flex-1 bg-current opacity-50" /></div>
+        <p className={`font-script text-4xl ${goldText}`}>Chirag &amp; Ashwika</p>
+      </div>
     </footer>
   );
 }
